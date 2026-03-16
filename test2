@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simple Web App | GitHub Pages Ready</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f7fb;
+      color: #1f2937;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+    .hero {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 40px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      text-align: center;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: 2.2rem;
+    }
+    p {
+      line-height: 1.6;
+    }
+    .subtitle {
+      color: #6b7280;
+      max-width: 680px;
+      margin: 0 auto 24px;
+    }
+    .btn {
+      display: inline-block;
+      background: #111827;
+      color: #ffffff;
+      padding: 12px 22px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+    }
+    .card h3 {
+      margin-top: 0;
+    }
+    .contact-box {
+      margin-top: 36px;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+    }
+    form {
+      display: grid;
+      gap: 14px;
+      margin-top: 16px;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      font-size: 14px;
+    }
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+    .footer {
+      text-align: center;
+      color: #6b7280;
+      margin-top: 32px;
+      font-size: 14px;
+    }
+    .notice {
+      margin-top: 12px;
+      color: #047857;
+      font-weight: bold;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="hero">
+      <h1>My Simple Web Application</h1>
+      <p class="subtitle">
+        This is a GitHub Pages ready website. You can use it as a company page, personal profile,
+        internal info page, or simple business landing page.
+      </p>
+      <button class="btn" onclick="scrollToContact()">Get Started</button>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h3>Fast Setup</h3>
+        <p>Single HTML file. Easy to upload to GitHub and publish in minutes.</p>
+      </div>
+      <div class="card">
+        <h3>Free Hosting</h3>
+        <p>Works fully on GitHub Pages with no hosting cost for a public repository.</p>
+      </div>
+      <div class="card">
+        <h3>Easy to Edit</h3>
+        <p>You can change the text, colors, sections, and contact details anytime.</p>
+      </div>
+    </section>
+
+    <section class="contact-box" id="contact">
+      <h2>Contact Form Demo</h2>
+      <p>This is a demo form. On GitHub Pages, it will not send email by itself unless connected to a form service.</p>
+      <form onsubmit="handleSubmit(event)">
+        <input type="text" placeholder="Your Name" required />
+        <input type="email" placeholder="Your Email" required />
+        <textarea placeholder="Your Message" required></textarea>
+        <button class="btn" type="submit">Submit</button>
+      </form>
+      <div class="notice" id="notice">Demo submitted successfully.</div>
+    </section>
+
+    <div class="footer">
+      Hosted on GitHub Pages | Built as a free static web app
+    </div>
+  </div>
+
+  <script>
+    function scrollToContact() {
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function handleSubmit(event) {
+      event.preventDefault();
+      document.getElementById('notice').style.display = 'block';
+      event.target.reset();
+    }
+  </script>
+</body>
+</html>
